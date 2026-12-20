@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星星鹦鹉阿飞 · 儿童拼音绘本</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(160deg, #fff3df 0%, #ffe9d6 45%, #ffe3ee 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 14px 120px;
+    position: relative;
+    overflow-x: hidden;
+  }
+  /* 背景小星星 */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(3px 3px at 12% 18%, #ffd76a, transparent),
+      radial-gradient(2px 2px at 32% 72%, #ffb3c7, transparent),
+      radial-gradient(3px 3px at 58% 12%, #ffd76a, transparent),
+      radial-gradient(2px 2px at 78% 40%, #9fd8ff, transparent),
+      radial-gradient(3px 3px at 90% 78%, #ffd76a, transparent),
+      radial-gradient(2px 2px at 45% 88%, #ffb3c7, transparent),
+      radial-gradient(2px 2px at 66% 58%, #9fd8ff, transparent);
+    pointer-events: none; z-index: 0;
+  }
+
+  .book {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 680px;
+    background: #fffdf7;
+    border-radius: 28px;
+    box-shadow: 0 18px 50px rgba(180, 110, 50, .18), 0 4px 14px rgba(180, 110, 50, .10);
+    padding: 22px 22px 26px;
+  }
+
+  /* 顶部徽章 */
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #ffe9c7; color: #c06a1f;
+    font-weight: 700; font-size: .9rem;
+    padding: 6px 16px; border-radius: 999px;
+    margin-bottom: 16px;
+  }
+
+  /* 图片 */
+  .pic-wrap {
+    width: 100%;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 22px rgba(90, 50, 20, .18);
+    background: #f3e6d2;
+  }
+  .pic-wrap img {
+    display: block; width: 100%; height: auto;
+    aspect-ratio: 16 / 10; object-fit: cover;
+  }
+
+  /* 文字区 */
+  .text-area { margin-top: 20px; min-height: 150px; }
+  .line {
+    font-size: clamp(1.35rem, 3.6vw, 1.7rem);
+    font-weight: 500;
+    color: #3d2b1f;
+    line-height: 2.5;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  ruby { margin: 0 1px; }
+  rt {
+    font-size: .58em;
+    font-weight: 500;
+    color: #d2742a;
+    letter-spacing: 0;
+    margin-bottom: 3px;
+  }
+  .punct { color: #8a6b52; }
+
+  /* 封面 */
+  .cover-title {
+    text-align: center; margin: 26px 0 10px;
+    font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 900; color: #7a4a1d;
+  }
+  .cover-sub {
+    text-align: center; margin-bottom: 22px;
+    font-size: clamp(1.05rem, 3vw, 1.3rem); color: #a07a55; font-weight: 500;
+  }
+
+  /* 朗读按钮 */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: center; align-items: center;
+    margin-top: 22px;
+  }
+  button {
+    font-family: inherit; cursor: pointer; border: none;
+    border-radius: 999px; font-weight: 700;
+    transition: transform .12s ease, box-shadow .12s ease, opacity .12s;
+  }
+  button:active { transform: scale(.96); }
+  .btn-read {
+    background: linear-gradient(135deg, #ffab4a, #ff8a3d);
+    color: #fff; font-size: 1.15rem;
+    padding: 14px 28px;
+    box-shadow: 0 8px 18px rgba(255, 138, 61, .35);
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-read:disabled { opacity: .55; cursor: default; }
+  .btn-stop {
+    background: #fff; color: #d2742a;
+    border: 2px solid #ffd3a8;
+    font-size: 1rem; padding: 12px 22px;
+  }
+  .auto-toggle {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .95rem; color: #8a6b52; font-weight: 500;
+    cursor: pointer; user-select: none;
+  }
+  .auto-toggle input { width: 18px; height: 18px; accent-color: #ff8a3d; }
+
+  /* 翻页 */
+  .pager {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 24px; gap: 10px;
+  }
+  .btn-nav {
+    background: #fff; color: #c06a1f;
+    border: 2px solid #ffd3a8;
+    font-size: 1.05rem; padding: 12px 22px;
+  }
+  .btn-nav:disabled { opacity: .35; cursor: default; }
+  .dots { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #f0d3b3; cursor: pointer; border: none; padding: 0;
+  }
+  .dot.active { background: #ff8a3d; width: 24px; border-radius: 999px; }
+
+  /* 底部朗读进度提示 */
+  .hint {
+    text-align: center; margin-top: 14px;
+    font-size: .9rem; color: #b39272; min-height: 1.2em;
+  }
+
+  @media (max-width: 480px) {
+    .book { padding: 16px 14px 20px; border-radius: 22px; }
+    .btn-read { font-size: 1.05rem; padding: 12px 22px; }
+  }
+</style>
+</head>
+<body>
+  <!-- 静态素材引用（确保图片、音频被打包发布） -->
+  <div style="display:none" aria-hidden="true">
+    <img src="assets/parrot.jpg" alt="">
+    <img src="assets/corridor.jpg" alt="">
+    <img src="assets/garden.jpg" alt="">
+    <img src="assets/library.jpg" alt="">
+    <img src="assets/gears.jpg" alt="">
+    <img src="assets/shadow.jpg" alt="">
+    <audio src="assets/audio/voice_00.mp3"></audio>
+    <audio src="assets/audio/voice_01.mp3"></audio>
+    <audio src="assets/audio/voice_02.mp3"></audio>
+    <audio src="assets/audio/voice_03.mp3"></audio>
+    <audio src="assets/audio/voice_04.mp3"></audio>
+    <audio src="assets/audio/voice_05.mp3"></audio>
+    <audio src="assets/audio/voice_06.mp3"></audio>
+    <audio src="assets/audio/voice_07.mp3"></audio>
+    <audio src="assets/audio/voice_08.mp3"></audio>
+    <audio src="assets/audio/voice_09.mp3"></audio>
+    <audio src="assets/audio/voice_10.mp3"></audio>
+    <audio src="assets/audio/voice_11.mp3"></audio>
+  </div>
+
+  <div class="book">
+    <div class="badge" id="badge">📖 儿童故事绘本</div>
+    <div id="page-root"></div>
+
+    <div class="controls">
+      <button class="btn-read" id="btnRead" title="朗读本页">🔊 朗读这一页</button>
+      <button class="btn-stop" id="btnStop" title="停止朗读">⏹ 停止</button>
+      <label class="auto-toggle"><input type="checkbox" id="autoRead" checked> 翻页自动朗读</label>
+    </div>
+
+    <div class="pager">
+      <button class="btn-nav" id="btnPrev">⬅ 上一页</button>
+      <div class="dots" id="dots"></div>
+      <button class="btn-nav" id="btnNext">下一页 ➡</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+<script>
+/* ================= 故事数据（汉字 + 拼音，逐词对应） ================= */
+const PAGES = [
+  {
+    cover: true,
+    img: 'assets/parrot.jpg',
+    audio: 'assets/audio/voice_00.mp3',
+    title: { t: '星星鹦鹉阿飞', p: 'xīng xing yīng wǔ ā fēi' },
+    sub:   { t: '魔法学院的星光故事', p: 'mó fǎ xué yuàn de xīng guāng gù shi' },
+    lines: []
+  },
+  {
+    img: 'assets/parrot.jpg',
+    audio: 'assets/audio/voice_01.mp3',
+    badge: '第 1 页',
+    lines: [
+      { t: '一天，一只绿色的小鹦鹉，飞到魔法学院来。', p: 'yī tiān yī zhī lǜ sè de xiǎo yīng wǔ fēi dào mó fǎ xué yuàn lái' }
+    ]
+  },
+  {
+    img: 'assets/parrot.jpg',
+    audio: 'assets/audio/voice_02.mp3',
+    badge: '第 2 页',
+    lines: [
+      { t: '他叫阿飞，戴着红色的耳机，最爱唱歌。', p: 'tā jiào ā fēi dài zhe hóng sè de ěr jī zuì ài chàng gē' }
+    ]
+  },
+  {
+    img: 'assets/library.jpg',
+    audio: 'assets/audio/voice_03.mp3',
+    badge: '第 3 页',
+    lines: [
+      { t: '他认识了猫头鹰小羽，小羽有一本会说话的书。', p: 'tā rèn shi le māo tóu yīng xiǎo yǔ xiǎo yǔ yǒu yī běn huì shuō huà de shū' }
+    ]
+  },
+  {
+    img: 'assets/corridor.jpg',
+    audio: 'assets/audio/voice_04.mp3',
+    badge: '第 4 页',
+    lines: [
+      { t: '他又认识了狐狸阿焰，阿焰踩着闪光的滑板。', p: 'tā yòu rèn shi le hú li ā yàn ā yàn cǎi zhe shǎn guāng de huá bǎn' }
+    ]
+  },
+  {
+    img: 'assets/corridor.jpg',
+    audio: 'assets/audio/voice_05.mp3',
+    badge: '第 5 页',
+    lines: [
+      { t: '晚上，阿飞来到星光走廊，去找月光碎片。', p: 'wǎn shang ā fēi lái dào xīng guāng zǒu láng qù zhǎo yuè guāng suì piàn' }
+    ]
+  },
+  {
+    img: 'assets/garden.jpg',
+    audio: 'assets/audio/voice_06.mp3',
+    badge: '第 6 页',
+    lines: [
+      { t: '花园里，阿飞唱着歌，哄睡了小草，', p: 'huā yuán lǐ ā fēi chàng zhe gē hǒng shuì le xiǎo cǎo' },
+      { t: '拿到一块银光闪闪的碎片。', p: 'ná dào yī kuài yín guāng shǎn shǎn de suì piàn' }
+    ]
+  },
+  {
+    img: 'assets/library.jpg',
+    audio: 'assets/audio/voice_07.mp3',
+    badge: '第 7 页',
+    lines: [
+      { t: '图书馆里，书灵问了问题，阿飞答对了，', p: 'tú shū guǎn lǐ shū líng wèn le wèn tí ā fēi dá duì le' },
+      { t: '拿到第二块碎片。', p: 'ná dào dì èr kuài suì piàn' }
+    ]
+  },
+  {
+    img: 'assets/gears.jpg',
+    audio: 'assets/audio/voice_08.mp3',
+    badge: '第 8 页',
+    lines: [
+      { t: '他穿过大大的齿轮，小心又勇敢，', p: 'tā chuān guò dà dà de chǐ lún xiǎo xīn yòu yǒng gǎn' },
+      { t: '拿到第三块碎片。', p: 'ná dào dì sān kuài suì piàn' }
+    ]
+  },
+  {
+    img: 'assets/corridor.jpg',
+    audio: 'assets/audio/voice_09.mp3',
+    badge: '第 9 页',
+    lines: [
+      { t: '三块碎片合在一起，星光咒语，亮了起来。', p: 'sān kuài suì piàn hé zài yī qǐ xīng guāng zhòu yǔ liàng le qǐ lái' }
+    ]
+  },
+  {
+    img: 'assets/shadow.jpg',
+    audio: 'assets/audio/voice_10.mp3',
+    badge: '第 10 页',
+    lines: [
+      { t: '一团黑暗跑出来，阿飞张开翅膀，', p: 'yī tuán hēi àn pǎo chū lái ā fēi zhāng kāi chì bǎng' },
+      { t: '用星光保护大家。', p: 'yòng xīng guāng bǎo hù dà jiā' }
+    ]
+  },
+  {
+    img: 'assets/corridor.jpg',
+    audio: 'assets/audio/voice_11.mp3',
+    badge: '大结局',
+    lines: [
+      { t: '阿飞成了勇敢的星星鹦鹉，', p: 'ā fēi chéng le yǒng gǎn de xīng xing yīng wǔ' },
+      { t: '和朋友们开心地笑了。', p: 'hé péng you men kāi xīn de xiào le' }
+    ]
+  }
+];
+
+/* ================= 渲染：汉字逐字加拼音 ================= */
+const pageRoot = document.getElementById('page-root');
+const badgeEl  = document.getElementById('badge');
+const dotsEl   = document.getElementById('dots');
+const hintEl   = document.getElementById('hint');
+let cur = 0;
+
+function rubyLine(t, p) {
+  const chars = [...t];
+  const pys = p.split(/\s+/).filter(Boolean);
+  let pi = 0, out = '';
+  for (const ch of chars) {
+    if (/[\u4e00-\u9fff]/.test(ch)) {
+      out += `<ruby>${ch}<rt>${pys[pi] ?? ''}</rt></ruby>`;
+      pi++;
+    } else {
+      out += `<span class="punct">${ch}</span>`;
+    }
+  }
+  return `<p class="line">${out}</p>`;
+}
+
+function render() {
+  const page = PAGES[cur];
+  let html = '';
+
+  if (page.cover) {
+    html += `<div class="pic-wrap"><img src="${page.img}" alt="星星鹦鹉阿飞"></div>`;
+    html += `<div class="cover-title">${rubyLine(page.title.t, page.title.p)}</div>`;
+    html += `<div class="cover-sub">${rubyLine(page.sub.t, page.sub.p)}</div>`;
+  } else {
+    html += `<div class="pic-wrap"><img src="${page.img}" alt="故事插图"></div>`;
+    html += `<div class="text-area">${page.lines.map(l => rubyLine(l.t, l.p)).join('')}</div>`;
+  }
+  pageRoot.innerHTML = html;
+
+  badgeEl.textContent = page.cover ? '📖 儿童故事绘本' : ('📖 ' + page.badge);
+  document.getElementById('btnPrev').disabled = cur === 0;
+  document.getElementById('btnNext').disabled = cur === PAGES.length - 1;
+
+  dotsEl.innerHTML = PAGES.map((_, i) =>
+    `<button class="dot ${i === cur ? 'active' : ''}" data-i="${i}" aria-label="第${i + 1}页"></button>`
+  ).join('');
+  dotsEl.querySelectorAll('.dot').forEach(d => {
+    d.addEventListener('click', () => goTo(Number(d.dataset.i)));
+  });
+}
+
+/* ================= 朗读：本地音频文件 ================= */
+const audio = new Audio();
+audio.preload = 'auto';
+const btnRead = document.getElementById('btnRead');
+const btnStop = document.getElementById('btnStop');
+const autoRead = document.getElementById('autoRead');
+
+function playPage() {
+  audio.pause();
+  audio.src = PAGES[cur].audio;
+  audio.currentTime = 0;
+  btnRead.disabled = true;
+  hintEl.textContent = '🔊 正在朗读……';
+  const p = audio.play();
+  if (p && p.catch) {
+    p.catch(() => {
+      btnRead.disabled = false;
+      hintEl.textContent = '音频加载失败，请检查网络后重试';
+    });
+  }
+}
+
+function stopSpeak() {
+  audio.pause();
+  audio.currentTime = 0;
+  btnRead.disabled = false;
+  hintEl.textContent = '';
+}
+
+audio.onended = () => { btnRead.disabled = false; hintEl.textContent = ''; };
+audio.onerror = () => { btnRead.disabled = false; hintEl.textContent = '音频播放出错了'; };
+
+/* ================= 翻页 ================= */
+function goTo(i) {
+  if (i < 0 || i >= PAGES.length) return;
+  stopSpeak();
+  cur = i;
+  render();
+  if (autoRead.checked) playPage();
+}
+
+document.getElementById('btnPrev').addEventListener('click', () => goTo(cur - 1));
+document.getElementById('btnNext').addEventListener('click', () => goTo(cur + 1));
+btnRead.addEventListener('click', playPage);
+btnStop.addEventListener('click', stopSpeak);
+
+render();
+</script>
+</body>
+</html>

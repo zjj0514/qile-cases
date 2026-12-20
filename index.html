@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奇乐创客 · AI创作课堂 学生作品案例</title>
+<style>
+  :root{
+    --ink:#132A3A; --muted:#657279; --orange:#ED6B49; --teal:#1F6F6A; --gold:#B6841F;
+    --paper:#FFFCF5; --sand:#F1E6CD; --line:#DDD4C4;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% 0%, rgba(241,230,205,.55), transparent 46%),
+                     radial-gradient(circle at 100% 8%, rgba(223,237,240,.5), transparent 40%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 24px 64px}
+  .eyebrow{color:var(--orange);font-weight:700;letter-spacing:.08em;font-size:14px}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.25;margin:10px 0 8px;letter-spacing:.01em}
+  .lead{color:var(--muted);font-size:16px;margin:0 0 8px;max-width:760px}
+  .rule{height:1px;background:var(--line);margin:28px 0 8px;border:0}
+  h2{font-size:20px;margin:40px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  h2 .tag{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.04em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:16px}
+  a.card{
+    display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px 18px;
+    box-shadow:0 1px 0 rgba(19,42,58,.03); transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+  }
+  a.card:hover{transform:translateY(-2px);border-color:#C9BBA3;box-shadow:0 8px 22px rgba(19,42,58,.08)}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal)}
+  .kicker.orange{color:var(--orange)}
+  .kicker.gold{color:var(--gold)}
+  a.card h3{font-size:19px;margin:0}
+  a.card p{font-size:14px;color:var(--muted);margin:0}
+  a.card .go{margin-top:8px;font-size:13px;font-weight:700;color:var(--orange)}
+  .videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;margin-top:16px}
+  .vcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;box-shadow:0 1px 0 rgba(19,42,58,.03)}
+  .vcard video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0d1a22;display:block}
+  .vcard h3{font-size:17px;margin:12px 2px 2px}
+  .vcard p{font-size:13px;color:var(--muted);margin:0 2px}
+  .vcard .go{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--orange);text-decoration:none}
+  footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);color:#8B918E;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">奇乐创客 · AI创作课堂</div>
+  <h1>学生作品案例</h1>
+  <p class="lead">这些是课堂里做出来的真实作品：互动绘本、能运行的小应用、还有孩子们自己剪出来的 AI 短片。点击卡片直接打开体验。</p>
+  <hr class="rule">
+
+  <h2>互动绘本 <span class="tag">AI创作 · 5–8岁</span></h2>
+  <div class="grid">
+    <a class="card" href="cases/parrot/">
+      <span class="kicker">AI绘本 · 互动故事</span>
+      <h3>星星鹦鹉阿飞</h3>
+      <p>把故事说出来，做成一本可以读、可以选的互动绘本。</p>
+      <span class="go">打开绘本 →</span>
+    </a>
+    <a class="card" href="https://works.aimagc.cn/public/works/7463c056-1e4a-4281-ba33-7fca9ba4859f/v1/index.html">
+      <span class="kicker">选择之门 · 互动故事</span>
+      <h3>星羽奇缘</h3>
+      <p>把故事说出来，做成一本可以读、可以选的互动绘本。</p>
+      <span class="go">打开绘本 →</span>
+    </a>
+  </div>
+
+  <h2>AI开发作品 <span class="tag">AI开发 · 3–15岁</span></h2>
+  <div class="grid">
+    <a class="card" href="cases/star-board/">
+      <span class="kicker gold">AI开发 · 创意工具</span>
+      <h3>我的星空画板</h3>
+      <p>用一句话提需求，把想法做成能运行的小工具。</p>
+      <span class="go">打开应用 →</span>
+    </a>
+    <a class="card" href="cases/cuotiji/">
+      <span class="kicker gold">AI开发 · 学习工具</span>
+      <h3>我的错题本</h3>
+      <p>给学习做的应用：记录错题、整理复习。</p>
+      <span class="go">打开应用 →</span>
+    </a>
+    <a class="card" href="https://zjj0514.github.io/yunshang-youcha/">
+      <span class="kicker gold">AI开发 · 平台游戏</span>
+      <h3>云上邮差</h3>
+      <p>自己设计规则和关卡的小游戏。</p>
+      <span class="go">打开应用 →</span>
+    </a>
+    <a class="card" href="https://works.aimagc.cn/public/works/10fd8396-23d1-49bb-81dd-4d5213b576d1/v1/index.html">
+      <span class="kicker gold">英语单词怪兽 · 英语游戏</span>
+      <h3>咕噜噜</h3>
+      <p>把背单词变成打怪闯关。</p>
+      <span class="go">打开应用 →</span>
+    </a>
+  </div>
+
+  <h2>AI视频案例 <span class="tag">AI视频 · 8–15岁</span></h2>
+  <div class="videos">
+    <div class="vcard">
+      <video controls preload="metadata" playsinline poster="videos/picnic.jpg">
+        <source src="videos/picnic.mp4" type="video/mp4">
+        你的浏览器不支持视频播放，<a href="videos/picnic.mp4">点这里下载观看</a>。
+      </video>
+      <h3>苹果树下的野餐</h3>
+      <p>AI视频 · 课程成果样例</p>
+      <a class="go" href="videos/picnic.mp4">单独打开视频 →</a>
+    </div>
+    <div class="vcard">
+      <video controls preload="metadata" playsinline poster="videos/leo.jpg">
+        <source src="videos/leo.mp4" type="video/mp4">
+        你的浏览器不支持视频播放，<a href="videos/leo.mp4">点这里下载观看</a>。
+      </video>
+      <h3>Leo 和迷路的小机器人</h3>
+      <p>AI视频 · 课程成果样例</p>
+      <a class="go" href="videos/leo.mp4">单独打开视频 →</a>
+    </div>
+  </div>
+
+  <footer>
+    <span>奇乐创客 · AI创作课堂宣讲会 · 配套案例页</span>
+    <span>作品均为课程成果样例</span>
+  </footer>
+</div>
+</body>
+</html>
